@@ -1,0 +1,232 @@
+/* ==========================================================================
+ * LINHKIENPC / NEXUS PC & LAB — Cụm nút nổi Zalo & Facebook (Góc dưới trái)
+ * và khối nút kết nối nhanh đồng bộ tại Footer Cột 4.
+ * Chuyển đổi từ WPCode Snippet #476 sang Plugin LINHKIENPC Core & AI Extensions.
+ * ========================================================================== */
+
+/* Cụm nút nổi Facebook & Zalo — góc dưới bên trái, không chồng lấn Chat AI / Back-to-Top */
+.lkp-social-float {
+  position: fixed;
+  left: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.lkp-social-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  color: #ffffff !important;
+  pointer-events: auto;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lkp-social-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+}
+
+.lkp-social-btn:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+
+.lkp-social-btn--zalo {
+  background: #0068FF;
+}
+
+.lkp-social-btn--fb {
+  background: #0866FF;
+}
+
+/* Hiệu ứng gợn sóng nhẹ cho nút Zalo */
+.lkp-social-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 104, 255, 0.55);
+  pointer-events: none;
+  animation: lkpZaloPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes lkpZaloPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+/* Nhãn gợi ý trượt ra bên phải trên Desktop */
+.lkp-social-tooltip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: #0f172a;
+  color: #ffffff;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.lkp-social-btn:hover .lkp-social-tooltip,
+.lkp-social-btn:focus-visible .lkp-social-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Đẩy nhẹ Toast container để không chồng lên cụm nút góc dưới trái */
+@media (min-width: 640px) {
+  #nexus-toast-root {
+    left: 84px !important;
+  }
+}
+
+/* Dưới 1280px: z-index 48 nằm dưới Mobile Menu Drawer (header z-50) & Chatbot AI */
+@media (max-width: 1279px) {
+  .lkp-social-float {
+    z-index: 48;
+  }
+}
+
+/* Mobile & Tablet: tránh đè thanh cố định #nexus-mobile-build-bar trên /build-pc/ */
+@media (max-width: 1023px) {
+  body.page-template-page-build-pc .lkp-social-float,
+  body.page-id-123 .lkp-social-float,
+  .lkp-social-float.lkp-has-bottom-bar {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Mobile (390px): nút 44x44px chuẩn chạm WCAG, cân đối với nút Chatbot AI bên phải */
+@media (max-width: 767px) {
+  .lkp-social-float {
+    left: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+  .lkp-social-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .lkp-social-btn svg {
+    transform: scale(0.92);
+  }
+  .lkp-social-tooltip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  #nexus-toast-root {
+    bottom: 128px !important;
+  }
+}
+
+/* Đồng bộ nút Facebook & Zalo tại Footer Cột 4 */
+.lkp-footer-social {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.lkp-footer-social-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.lkp-footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lkp-footer-social-btn,
+footer .lkp-footer-social a.lkp-footer-social-btn,
+footer .lkp-footer-social a.lkp-footer-social-btn:link,
+footer .lkp-footer-social a.lkp-footer-social-btn:visited,
+footer .lkp-footer-social a.lkp-footer-social-btn:hover,
+footer .lkp-footer-social a.lkp-footer-social-btn span {
+  color: #ffffff !important;
+}
+
+.lkp-footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lkp-footer-social-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.lkp-footer-social-btn--zalo {
+  background: #0068FF;
+}
+
+.lkp-footer-social-btn--fb {
+  background: #0866FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lkp-social-pulse {
+    animation: none !important;
+  }
+  .lkp-social-btn,
+  .lkp-footer-social-btn {
+    transition: none !important;
+  }
+}
+
+body.wp-admin .lkp-social-float {
+  display: none !important;
+}
+
+@media print {
+  .lkp-social-float {
+    display: none !important;
+  }
+}

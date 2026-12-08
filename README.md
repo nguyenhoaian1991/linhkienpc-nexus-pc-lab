@@ -1,0 +1,98 @@
+# LINHKIENPC (`NEXUS PC & LAB`) — Kho Mã nguồn Đồ án Website Thương mại Điện tử
+
+> **Website vận hành thực tế:** https://linhkienpc.id.vn  
+> **Lĩnh vực:** Thương mại điện tử Linh kiện PC Hi-End, Công cụ Build PC Custom 9 khe linh kiện & Dịch vụ Bảo dưỡng Phòng Lab chuyên sâu  
+> **Giấy phép phát hành:** GNU General Public License v2.0 hoặc mới hơn (`GPL-2.0-or-later`) — xem tệp [`LICENSE`](./LICENSE)
+
+---
+
+## 1. Giới thiệu Dự án
+
+**LINHKIENPC (`NEXUS PC & LAB`)** là dự án website thương mại điện tử hoàn chỉnh xây dựng trên nền tảng **WordPress + WooCommerce (HPOS)** kết hợp **LiteSpeed Cache**, **Rank Math SEO** và bộ **Plugin OOP tự phát triển** (`LINHKIENPC Core & AI Extensions`).
+
+Hệ thống tập trung giải quyết trọn vẹn quy trình bán hàng & chăm sóc khách hàng thực tế của một cửa hàng linh kiện máy tính:
+- **Gian hàng chuẩn TMĐT (`80` sản phẩm & gói dịch vụ):** Phân tách rõ linh kiện phần cứng, PC lắp sẵn theo nhu cầu và 9 gói dịch vụ vệ sinh/bảo dưỡng phòng Lab.
+- **Hero Slider 4 Bộ PC đồng bộ giá WooCommerce:** Hiển thị bảng thông số 6 linh kiện cốt lõi kèm giá bán, giá gốc gạch ngang và liên kết sản phẩm cập nhật tự động từ kho hàng.
+- **Trợ lý AI Tư vấn Cấu hình PC (Google Gemini API):** Tích hợp REST API nội bộ (`/wp-json/linhkienpc/v1/chat`), tự động đọc kho sản phẩm WooCommerce (RAG-lite cache transient 15 phút), bảo vệ chống spam (`15` câu hỏi/phút theo IP) và kiểm tra `X-WP-Nonce`.
+- **Đo lường & Tương tác đa kênh:** Tích hợp Google Analytics 4 (`GA4`), cụm nút liên hệ nổi Zalo/Facebook đồng bộ Footer, tối ưu SEO kỹ thuật (`Sitemap XML`, `robots.txt`, `Schema Product`, `Google Search Console`) và bảo mật hệ thống (`Limit Login Attempts Reloaded`, `UpdraftPlus Full Backup`, `FluentSMTP`).
+
+---
+
+## 2. Danh sách 5 Thành viên Nhóm & Phân công Vai trò
+
+| STT | Họ và Tên | Vai trò & Hạng mục Phụ trách Chính |
+| :-: | --- | --- |
+| `01` | **Nguyễn Hoài Ân** | **Trưởng nhóm Kỹ thuật & Tích hợp** — Kiến trúc hệ thống, phát triển plugin OOP `linhkienpc-core-extensions`, tích hợp Gemini AI Chatbot, GA4, SEO kỹ thuật, tối ưu hiệu năng & chuẩn hóa kho GitHub |
+| `02` | **Nguyễn Ngọc Trà My** | **Tổng hợp, Điều phối & Phân công** — Lập kế hoạch tiến độ, tổng hợp tài liệu kiểm định/nghiệm thu, quản lý hồ sơ minh chứng slide & điều phối nghiệm thu giữa các thành viên |
+| `03` | **Nguyễn Trần Anh Tú** | **Giao diện UI/UX & Sản phẩm** — Thiết kế trải nghiệm người dùng, bố cục danh mục & trang sản phẩm, kiểm định chất lượng hình ảnh sản phẩm & banner dịch vụ |
+| `04` | **Trần Thị Như Mai** | **Giỏ hàng, Thanh toán & Hóa đơn** — Quy trình giỏ hàng Mini-Cart, trải nghiệm trang Thanh toán (Desktop/Mobile), phí vận chuyển & chuẩn hóa mẫu in Hóa đơn A4 |
+| `05` | **Trần Ngọc Như Ý** | **Email 2 chiều & Quản trị hệ thống** — Cấu hình gửi/nhận email giao dịch qua FluentSMTP, chính sách bảo mật đăng nhập, sao lưu định kỳ UpdraftPlus & vận hành quản trị WordPress |
+
+---
+
+## 3. Kiến trúc Kỹ thuật & Cấu trúc Kho Mã nguồn
+
+```text
+linhkienpc-github-repo/
+├── .gitignore                          # Chặn tuyệt đối tệp bí mật, bản sao lưu & bộ nhớ đệm
+├── LICENSE                             # Giấy phép chuẩn GNU General Public License v2.0
+├── README.md                           # Tài liệu tổng quan dự án & hướng dẫn triển khai
+├── docs/
+│   ├── GIAY-PHEP-VA-GHI-NGUON.md       # Bảng kiểm kê đầy đủ 3 Theme, 13 Plugin & 4 nhóm Nguồn ảnh (Tiêu chí 7)
+│   └── NHAT-KY-DUNG-AI.md              # Nhật ký sử dụng AI có trách nhiệm với 4 tình huống thực tế (Tiêu chí 10)
+└── plugins/
+    └── linhkienpc-core-extensions/     # Mã nguồn OOP sạch của Plugin LINHKIENPC Core & AI Extensions v1.1.1
+        ├── linhkienpc-core-extensions.php  # Tệp khởi tạo Singleton, khai báo tương thích WooCommerce HPOS
+        ├── includes/
+        │   ├── class-settings.php          # Trang Cài đặt WP Admin (Settings API, mã hóa/lọc sạch input)
+        │   ├── class-ga4.php               # Nhúng mã đo lường Google Analytics 4 chuẩn bất đồng bộ
+        │   ├── class-hero-specs.php        # Hero Slider 4 bộ PC đồng bộ giá WooCommerce & điểm nhấn Menu
+        │   ├── class-floating-contact.php  # Cụm nút nổi Zalo/Facebook + đồng bộ Cột 4 Footer
+        │   └── class-ai-chatbot.php        # Chatbot AI Gemini (REST API, Nonce, Rate-limit, RAG-lite WC)
+        └── assets/
+            ├── css/
+            │   ├── hero-specs.css
+            │   ├── floating-contact.css
+            │   └── ai-chatbot.css
+            └── js/
+                └── ai-chatbot.js
+```
+
+### Yêu cầu Môi trường
+- **WordPress:** `6.0+` (khuyến nghị `6.5+`)
+- **PHP:** `7.4+` (khuyến nghị `8.1+`)
+- **WooCommerce:** `8.0+` (hỗ trợ đầy đủ High-Performance Order Storage — HPOS)
+
+---
+
+## 4. Hướng dẫn Cài đặt & Cấu hình Plugin `linhkienpc-core-extensions`
+
+1. **Sao chép / Tải lên Plugin:**
+   - Cách 1 (FTP/Hosting): Sao chép nguyên thư mục `plugins/linhkienpc-core-extensions/` vào `wp-content/plugins/` trên máy chủ WordPress.
+   - Cách 2 (WP Admin): Nén thư mục `plugins/linhkienpc-core-extensions/` thành tệp `.zip`, sau đó vào **WP Admin → Plugin → Cài mới → Tải plugin lên** và cài đặt.
+2. **Kích hoạt Plugin:**
+   - Vào **WP Admin → Plugin → Plugin đã cài đặt**, tìm **LINHKIENPC Core & AI Extensions** và bấm **Kích hoạt**.
+3. **Cấu hình các khóa tích hợp an toàn qua WP Admin:**
+   - Truy cập **WP Admin → Cài đặt → LINHKIENPC Core** (hoặc bấm trực tiếp liên kết **Cài đặt** ngay dưới tên plugin).
+   - Nhập **GA4 Measurement ID** (dạng `G-XXXXXXXXXX`), **Google Gemini API Key**, chọn **Gemini Model** (mặc định `gemini-3.5-flash-lite`) cùng đường dẫn Zalo/Fanpage Facebook.
+   - Nhấn **Lưu thay đổi**, sau đó bấm **Purge All** trên LiteSpeed Cache (nếu đang bật bộ nhớ đệm).
+
+> **Lưu ý Bảo mật Quan trọng:** Tuyệt đối **KHÔNG ghi cứng** Gemini API Key, GA4 Measurement ID, mật khẩu quản trị hay chuỗi kết nối cơ sở dữ liệu vào mã nguồn PHP/JS hoặc đẩy lên GitHub. Toàn bộ thông số bí mật đều được nhập và lưu riêng trong bảng `wp_options` thông qua giao diện **WP Admin → Cài đặt → LINHKIENPC Core**.
+
+---
+
+## 5. Tóm tắt Giấy phép Mã nguồn mở & Tài liệu Liên quan
+
+Nhóm cam kết **100% thành phần trên website sử dụng mã nguồn mở hợp lệ hoặc tự phát triển, 0% bản bẻ khóa (nulled)**:
+
+| Hạng mục | Số lượng thực tế | Tóm tắt Nguồn gốc & Giấy phép |
+| --- | :---: | --- |
+| **Theme (Giao diện)** | `3` (`1` kích hoạt) | `NEXUS PC & LAB v1.1.4` (tự phát triển, `GPLv2+`) cùng `PC Gaming` và `Twenty Twenty-Five` (WordPress.org, `GPLv2+`). |
+| **Plugin Cộng đồng** | `8` (`8` kích hoạt) | `WooCommerce`, `Rank Math SEO`, `LiteSpeed Cache`, `UpdraftPlus` (`GPLv3+`); `FluentSMTP`, `Limit Login Attempts Reloaded`, `WPCode Lite`, `WordPress MCP` (`GPLv2+`) — 100% tải từ WordPress.org / GitHub chính thức Automattic. |
+| **Plugin Tự phát triển** | `5` (`4` kích hoạt · `1` hợp nhất) | `LINHKIENPC Core & AI Extensions`, `NEXUS Clean UI`, `NEXUS E-Commerce Hardening & UX Polish`, `NEXUS Mini-Cart Dropdown`, `NEXUS AI Chatbox` — phát hành theo `GPL-2.0-or-later`. |
+| **Hình ảnh & Đồ họa** | `4` nhóm nguồn | Ảnh linh kiện chính hãng (ASUS, MSI, Gigabyte, Lian Li, Corsair, Samsung...), 9 banner dịch vụ & bộ nhận diện nhóm tự thiết kế, biểu tượng SVG nội tuyến (`GPL-2.0-or-later`) và ghi nhận minh bạch nhóm ảnh kiểm định. |
+
+### Tài liệu Chi tiết trong Kho Mã nguồn
+- **Bảng Kiểm kê Giấy phép & Ghi nguồn chi tiết (Tiêu chí 7):** [`docs/GIAY-PHEP-VA-GHI-NGUON.md`](./docs/GIAY-PHEP-VA-GHI-NGUON.md)
+- **Nhật ký Sử dụng AI Có Trách nhiệm (Tiêu chí 10):** [`docs/NHAT-KY-DUNG-AI.md`](./docs/NHAT-KY-DUNG-AI.md)
+- **Toàn văn Giấy phép GNU GPL v2.0:** [`LICENSE`](./LICENSE)

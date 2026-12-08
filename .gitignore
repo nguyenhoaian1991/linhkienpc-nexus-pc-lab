@@ -1,0 +1,52 @@
+# ==============================================================================
+# LINHKIENPC (NEXUS PC & LAB) — .gitignore chuẩn bảo mật WordPress / GitHub
+# Tuyệt đối chặn tệp cấu hình bí mật, khóa API, bản sao lưu dữ liệu & tệp rác
+# ==============================================================================
+
+# 1. Tệp cấu hình chứa mật khẩu, khóa API & thông tin nhạy cảm
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+!.env.example
+*mcp_config*.json
+*.pem
+*.key
+*.p12
+
+# 2. Tệp sao lưu cơ sở dữ liệu, tệp nén & tệp nhật ký
+*.sql
+*.sql.gz
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tgz
+*.bak
+*.log
+error_log
+debug.log
+
+# 3. Thư mục dữ liệu động, bộ nhớ đệm & sao lưu WordPress
+wp-content/uploads/
+wp-content/cache/
+wp-content/updraft/
+wp-content/litespeed/
+wp-content/backup-*/
+wp-content/wflogs/
+
+# 4. Tệp tạm hệ điều hành & trình soạn thảo (IDE)
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# 5. Phụ thuộc cục bộ & bản dựng tạm (nếu phát triển bổ sung)
+node_modules/
+vendor/
+.next/
+dist/
+build/
