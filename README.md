@@ -96,3 +96,8 @@ Nhóm cam kết **100% thành phần trên website sử dụng mã nguồn mở 
 - **Bảng Kiểm kê Giấy phép & Ghi nguồn chi tiết (Tiêu chí 7):** [`docs/GIAY-PHEP-VA-GHI-NGUON.md`](./docs/GIAY-PHEP-VA-GHI-NGUON.md)
 - **Nhật ký Sử dụng AI Có Trách nhiệm (Tiêu chí 10):** [`docs/NHAT-KY-DUNG-AI.md`](./docs/NHAT-KY-DUNG-AI.md)
 - **Toàn văn Giấy phép GNU GPL v2.0:** [`LICENSE`](./LICENSE)
+
+- ### Phân hệ Email 2 chiều, Phân quyền & Bảo mật Hệ thống (Trần Ngọc Như Ý)
+- **Email Giao dịch 2 chiều (`FluentSMTP v2.5.0`):** Kết nối bảo mật tới `smtp.gmail.com` qua cổng `587` (TLS + App Password), đạt tỷ lệ gửi thành công **14/14 email (100%, 0 lỗi)** trong ~2.97 giây cho cả Đơn hàng WooCommerce lẫn Form `/lien-he/`.
+- **Phân quyền 3 cấp RBAC (5/5 Tài khoản thật):** Thiết lập đủ 5 tài khoản thành viên (3 Quản trị viên toàn quyền và 2 Quản lý cửa hàng bị chặn sửa mã nguồn/plugin lõi) cùng quy trình xử lý vòng đời đơn hàng trên **WooCommerce HPOS**.
+- **Bảo mật & Sao lưu Phục hồi:** Duy trì hệ thống 0 bản cập nhật tồn đọng; kích hoạt **Limit Login Attempts Reloaded v3.4.11** (chặn sau 4 lần đăng nhập sai, khóa 20 phút, nâng lên 24 giờ nếu tái phạm) và hoàn tất bản **Full Backup 224.3 MB** bằng **UpdraftPlus v1.26.16** (đủ 5 thành phần kèm nút Restore sẵn sàng).
