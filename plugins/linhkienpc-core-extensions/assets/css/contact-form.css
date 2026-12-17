@@ -1,0 +1,219 @@
+/* ==========================================================================
+   LINHKIENPC Core Extensions — Form Liên hệ 2 chiều (/lien-he/)
+   ========================================================================== */
+
+.lkp-contact-card {
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.lkp-contact-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 18px;
+}
+
+.lkp-contact-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1d4ed8;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	margin-bottom: 8px;
+}
+
+.lkp-contact-title {
+	margin: 0 0 6px !important;
+}
+
+.lkp-contact-subtitle {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.55;
+	color: #475569;
+	max-width: 680px;
+}
+
+.lkp-contact-quick-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+#lkp-contact-form-section a.lkp-contact-chip,
+.ncu-guide-card.lkp-contact-card a.lkp-contact-chip,
+.lkp-contact-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #ffffff !important;
+	text-decoration: none !important;
+	transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#lkp-contact-form-section a.lkp-contact-chip:hover,
+.ncu-guide-card.lkp-contact-card a.lkp-contact-chip:hover,
+.lkp-contact-chip:hover {
+	color: #ffffff !important;
+	opacity: 0.92;
+	transform: translateY(-1px);
+}
+
+.lkp-contact-chip--zalo {
+	background: #0068ff;
+}
+
+.lkp-contact-chip--fb {
+	background: #0866ff;
+}
+
+.lkp-contact-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.lkp-contact-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+}
+
+.lkp-contact-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.lkp-contact-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.lkp-contact-field label {
+	font-size: 13px;
+	font-weight: 700;
+	color: #1e293b;
+}
+
+.lkp-req {
+	color: #dc2626;
+}
+
+.lkp-contact-field input,
+.lkp-contact-field select,
+.lkp-contact-field textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 13px;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	background: #ffffff;
+	color: #0f172a;
+	font-size: 14px;
+	line-height: 1.45;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lkp-contact-field input:focus,
+.lkp-contact-field select:focus,
+.lkp-contact-field textarea:focus {
+	outline: none;
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.lkp-contact-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-top: 2px;
+}
+
+.lkp-contact-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 22px;
+	border: 0;
+	border-radius: 10px;
+	background: #2563eb;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.lkp-contact-submit:hover:not(:disabled) {
+	background: #1d4ed8;
+	transform: translateY(-1px);
+}
+
+.lkp-contact-submit:disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+
+.lkp-contact-meta {
+	font-size: 12.5px;
+	color: #64748b;
+}
+
+.lkp-contact-status {
+	display: none;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.lkp-contact-status.is-visible {
+	display: block;
+}
+
+.lkp-contact-status.is-info {
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	color: #1e40af;
+}
+
+.lkp-contact-status.is-success {
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #065f46;
+}
+
+.lkp-contact-status.is-error {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+}
+
+@media (max-width: 767px) {
+	.lkp-contact-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lkp-contact-submit {
+		width: 100%;
+	}
+}

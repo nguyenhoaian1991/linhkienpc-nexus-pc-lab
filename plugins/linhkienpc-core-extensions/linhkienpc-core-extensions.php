@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       LINHKIENPC Core & AI Extensions
  * Plugin URI:        https://linhkienpc.id.vn
- * Description:       Đóng gói toàn bộ mã tùy biến giao diện LINHKIENPC (Hero Slider 4 bộ PC đồng bộ giá WooCommerce, điểm nhấn menu Build PC & Vệ sinh, nút nổi Zalo/Facebook), tích hợp Google Analytics 4 (GA4) và Chatbot AI tư vấn cấu hình PC sử dụng Google Gemini API.
- * Version:           1.1.1
+ * Description:       Đóng gói toàn bộ mã tùy biến giao diện LINHKIENPC (Hero Slider 4 bộ PC đồng bộ giá WooCommerce, điểm nhấn menu Build PC & Vệ sinh, nút nổi Zalo/Facebook, bài viết liên quan, form liên hệ 2 chiều, phân quyền tác giả sản phẩm), tích hợp Google Analytics 4 (GA4) và Chatbot AI tư vấn cấu hình PC sử dụng Google Gemini API.
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nhóm NEXUS PC & LAB - Nguyễn Hoài Ân
@@ -25,18 +25,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Khai báo các hằng số dùng chung trong toàn bộ plugin.
-define( 'LKP_CORE_VERSION', '1.1.1' );
+define( 'LKP_CORE_VERSION', '1.2.0' );
 define( 'LKP_CORE_FILE', __FILE__ );
 define( 'LKP_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LKP_CORE_URL', plugin_dir_url( __FILE__ ) );
 define( 'LKP_CORE_BASENAME', plugin_basename( __FILE__ ) );
 
-// Nạp 5 module thành phần của plugin.
+// Nạp các module thành phần của plugin.
 require_once LKP_CORE_DIR . 'includes/class-settings.php';
 require_once LKP_CORE_DIR . 'includes/class-ga4.php';
 require_once LKP_CORE_DIR . 'includes/class-hero-specs.php';
 require_once LKP_CORE_DIR . 'includes/class-floating-contact.php';
 require_once LKP_CORE_DIR . 'includes/class-ai-chatbot.php';
+require_once LKP_CORE_DIR . 'includes/class-related-posts.php';
+require_once LKP_CORE_DIR . 'includes/class-contact-form.php';
+require_once LKP_CORE_DIR . 'includes/class-admin-enhancements.php';
 
 /**
  * Lớp điều phối trung tâm (Singleton) khởi chạy toàn bộ 5 module của plugin.
@@ -71,6 +74,9 @@ final class LKP_Core_Extensions {
 		LKP_Core_Hero_Specs::instance();
 		LKP_Core_Floating_Contact::instance();
 		LKP_Core_AI_Chatbot::instance();
+		LKP_Core_Related_Posts::instance();
+		LKP_Core_Contact_Form::instance();
+		LKP_Core_Admin_Enhancements::instance();
 
 		add_filter( 'plugin_action_links_' . LKP_CORE_BASENAME, array( $this, 'add_settings_action_link' ) );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_wc_hpos_compatibility' ) );

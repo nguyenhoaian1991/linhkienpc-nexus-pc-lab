@@ -1,0 +1,210 @@
+/* ==========================================================================
+   LINHKIENPC Core Extensions — Khối Bài viết liên quan (Related Posts)
+   Tương thích giao diện sáng NEXUS Clean UI, responsive chuẩn Mobile 390px.
+   ========================================================================== */
+
+.lkp-related-posts {
+	margin-top: 2.25rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid #e2e8f0;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.lkp-related-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 1.15rem;
+	flex-wrap: wrap;
+}
+
+.lkp-related-eyebrow {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #2563eb;
+	margin-bottom: 4px;
+}
+
+.lkp-related-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 1.25rem !important;
+	line-height: 1.3 !important;
+	font-weight: 800 !important;
+	color: #0f172a !important;
+	border: 0 !important;
+}
+
+.lkp-related-more {
+	font-size: 13px;
+	font-weight: 600;
+	color: #2563eb !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: color 0.18s ease;
+}
+
+.lkp-related-more:hover {
+	color: #1d4ed8 !important;
+	text-decoration: underline !important;
+}
+
+.lkp-related-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.lkp-related-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	min-width: 0;
+}
+
+.lkp-related-card:hover {
+	transform: translateY(-3px);
+	border-color: #93c5fd;
+	box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+}
+
+.lkp-related-card-link {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	text-decoration: none !important;
+	color: inherit !important;
+}
+
+.lkp-related-thumb {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	background: #f1f5f9;
+	overflow: hidden;
+}
+
+.lkp-related-img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	transition: transform 0.35s ease;
+}
+
+.lkp-related-card:hover .lkp-related-img {
+	transform: scale(1.04);
+}
+
+.lkp-related-thumb-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+}
+
+.lkp-related-cat {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: rgba(15, 23, 42, 0.82);
+	color: #ffffff;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1.3;
+	max-width: calc(100% - 20px);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.lkp-related-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 13px 14px 15px;
+	flex: 1;
+}
+
+.lkp-related-date {
+	font-size: 11.5px;
+	font-weight: 500;
+	color: #64748b;
+	line-height: 1.3;
+}
+
+.lkp-related-card-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 14px !important;
+	line-height: 1.45 !important;
+	font-weight: 700 !important;
+	color: #0f172a !important;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	word-break: break-word;
+}
+
+.lkp-related-card:hover .lkp-related-card-title {
+	color: #2563eb !important;
+}
+
+@media (max-width: 767px) {
+	.lkp-related-posts {
+		margin-top: 1.75rem;
+		padding-top: 1.35rem;
+	}
+
+	.lkp-related-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 14px;
+	}
+
+	.lkp-related-card-link {
+		flex-direction: row;
+		align-items: stretch;
+	}
+
+	.lkp-related-thumb {
+		width: 124px;
+		min-width: 124px;
+		aspect-ratio: 4 / 3;
+	}
+
+	.lkp-related-cat {
+		display: none;
+	}
+
+	.lkp-related-body {
+		padding: 10px 12px;
+		justify-content: center;
+	}
+
+	.lkp-related-card-title {
+		font-size: 13.5px !important;
+		-webkit-line-clamp: 3;
+	}
+}

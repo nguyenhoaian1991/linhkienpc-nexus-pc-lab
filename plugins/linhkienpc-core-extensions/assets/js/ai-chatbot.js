@@ -38,7 +38,58 @@
 	}
 
 	/**
-	 * Chuyển chuỗi văn bản có **in đậm**, [nhãn](url) hoặc URL trần thành cây DOM an toàn (không dùng innerHTML).
+	 * Chuyển chuỗi có [nhãn](url) hoặc URL trần thành cây DOM an toàn gắn vào node cha (không dùng innerHTML).
+	 *
+	 * @param {Node}   parent Node cha để gắn kết quả.
+	 * @param {string} chunk  Đoạn văn bản cần xử lý liên kết.
+	 */
+	function appendSafeLinks(parent, chunk) {
+		var linkRegex = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"')]+)/g;
+		var lastIdx = 0;
+		var m;
+
+		while ((m = linkRegex.exec(chunk)) !== null) {
+			if (m.index > lastIdx) {
+				parent.appendChild(document.createTextNode(chunk.slice(lastIdx, m.index)));
+			}
+
+			var tok = m[0];
+			if (tok.charAt(0) === '[') {
+				var parts = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+				if (parts) {
+					var aTag = document.createElement('a');
+					aTag.href = parts[2];
+					aTag.target = '_blank';
+					aTag.rel = 'noopener noreferrer';
+					aTag.textContent = parts[1].replace(/\*\*/g, '');
+					parent.appendChild(aTag);
+				} else {
+					parent.appendChild(document.createTextNode(tok));
+				}
+			} else {
+				var cleanUrl = tok.replace(/[.,;:!?]+$/, '');
+				var trailing = tok.slice(cleanUrl.length);
+				var aRaw = document.createElement('a');
+				aRaw.href = cleanUrl;
+				aRaw.target = '_blank';
+				aRaw.rel = 'noopener noreferrer';
+				aRaw.textContent = cleanUrl;
+				parent.appendChild(aRaw);
+				if (trailing) {
+					parent.appendChild(document.createTextNode(trailing));
+				}
+			}
+
+			lastIdx = linkRegex.lastIndex;
+		}
+
+		if (lastIdx < chunk.length) {
+			parent.appendChild(document.createTextNode(chunk.slice(lastIdx)));
+		}
+	}
+
+	/**
+	 * Chuyển chuỗi văn bản có **in đậm**, **[nhãn](url)**, [nhãn](url) hoặc URL trần thành cây DOM an toàn (không dùng innerHTML).
 	 *
 	 * @param {string} text Nội dung cần hiển thị.
 	 * @return {DocumentFragment}
@@ -46,7 +97,7 @@
 	function renderSafeFormattedText(text) {
 		var frag = document.createDocumentFragment();
 		var lines = String(text || '').split(/\r?\n/);
-		var tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"')]+)/g;
+		var boldRegex = /(\*\*[^*]+\*\*)/g;
 
 		lines.forEach(function (line, lineIdx) {
 			if (lineIdx > 0) {
@@ -55,50 +106,22 @@
 
 			var lastIndex = 0;
 			var match;
-			tokenRegex.lastIndex = 0;
+			boldRegex.lastIndex = 0;
 
-			while ((match = tokenRegex.exec(line)) !== null) {
+			while ((match = boldRegex.exec(line)) !== null) {
 				if (match.index > lastIndex) {
-					frag.appendChild(document.createTextNode(line.slice(lastIndex, match.index)));
+					appendSafeLinks(frag, line.slice(lastIndex, match.index));
 				}
 
-				var token = match[0];
+				var strong = document.createElement('strong');
+				appendSafeLinks(strong, match[0].slice(2, -2));
+				frag.appendChild(strong);
 
-				if (token.indexOf('**') === 0 && token.lastIndexOf('**') === token.length - 2) {
-					var strong = document.createElement('strong');
-					strong.textContent = token.slice(2, -2);
-					frag.appendChild(strong);
-				} else if (token.charAt(0) === '[') {
-					var linkParts = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
-					if (linkParts) {
-						var aTag = document.createElement('a');
-						aTag.href = linkParts[2];
-						aTag.target = '_blank';
-						aTag.rel = 'noopener noreferrer';
-						aTag.textContent = linkParts[1];
-						frag.appendChild(aTag);
-					} else {
-						frag.appendChild(document.createTextNode(token));
-					}
-				} else {
-					var cleanUrl = token.replace(/[.,;:!?]+$/, '');
-					var trailing = token.slice(cleanUrl.length);
-					var aRaw = document.createElement('a');
-					aRaw.href = cleanUrl;
-					aRaw.target = '_blank';
-					aRaw.rel = 'noopener noreferrer';
-					aRaw.textContent = cleanUrl;
-					frag.appendChild(aRaw);
-					if (trailing) {
-						frag.appendChild(document.createTextNode(trailing));
-					}
-				}
-
-				lastIndex = tokenRegex.lastIndex;
+				lastIndex = boldRegex.lastIndex;
 			}
 
 			if (lastIndex < line.length) {
-				frag.appendChild(document.createTextNode(line.slice(lastIndex)));
+				appendSafeLinks(frag, line.slice(lastIndex));
 			}
 		});
 
