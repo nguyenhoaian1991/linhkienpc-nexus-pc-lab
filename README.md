@@ -101,3 +101,8 @@ Nhóm cam kết **100% thành phần trên website sử dụng mã nguồn mở 
 - **Email Giao dịch 2 chiều (`FluentSMTP v2.5.0`):** Kết nối bảo mật tới `smtp.gmail.com` qua cổng `587` (TLS + App Password), đạt tỷ lệ gửi thành công **14/14 email (100%, 0 lỗi)** trong ~2.97 giây cho cả Đơn hàng WooCommerce lẫn Form `/lien-he/`.
 - **Phân quyền 3 cấp RBAC (5/5 Tài khoản thật):** Thiết lập đủ 5 tài khoản thành viên (3 Quản trị viên toàn quyền và 2 Quản lý cửa hàng bị chặn sửa mã nguồn/plugin lõi) cùng quy trình xử lý vòng đời đơn hàng trên **WooCommerce HPOS**.
 - **Bảo mật & Sao lưu Phục hồi:** Duy trì hệ thống 0 bản cập nhật tồn đọng; kích hoạt **Limit Login Attempts Reloaded v3.4.11** (chặn sau 4 lần đăng nhập sai, khóa 20 phút, nâng lên 24 giờ nếu tái phạm) và hoàn tất bản **Full Backup 224.3 MB** bằng **UpdraftPlus v1.26.16** (đủ 5 thành phần kèm nút Restore sẵn sàng).
+- ### Phân hệ Nội dung Blog SEO, Google Index & Giấy phép (Nguyễn Ngọc Trà My)
+- **21/21 Bài viết Chuẩn SEO (`/tin-tuc/`):** Xuất bản đầy đủ 21 bài viết chuyên sâu về Build PC, vệ sinh tản nhiệt và benchmark; điểm **Rank Math SEO đạt 82–86/100**, gắn sẵn dữ liệu có cấu trúc Schema `BlogPosting`.
+- **Điều hướng Bài viết liên quan:** Tích hợp khối gợi ý 3 bài viết cùng chuyên mục ở cuối mỗi bài tin tức, hiển thị chuẩn responsive trên di động.
+- **Xác minh Google Search Console & Google Index:** GSC đọc thành công 100% `/post-sitemap.xml` (21/21 bài) và `/sitemap_index.xml` (39 trang); kiểm chứng thực tế qua truy vấn `site:linhkienpc.id.vn`.
+- **Kiểm kê Bản quyền Mã nguồn mở (`docs/GIAY-PHEP-VA-GHI-NGUON.md`):** Minh bạch 100% bản quyền với 3 Theme chuẩn `GPLv2+`, 13 Plugin chính thống/tự phát triển (**0% bản nulled/crack**) và 80/80 hình ảnh lưu cục bộ có ghi nguồn rõ ràng.
