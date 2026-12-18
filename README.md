@@ -111,3 +111,7 @@ Nhóm cam kết **100% thành phần trên website sử dụng mã nguồn mở 
 - **Tối ưu Form Thanh toán Việt Nam:** Bố cục 2 cột `4/6` gọn gàng tại `/thanh-toan/`, lược bỏ trường mã bưu điện (Postcode) không cần thiết.
 - **Hệ thống Mã ưu đãi:** Kích hoạt sẵn 2 mã giảm giá hoạt động thực tế (hạn đến 31/12/2027) gồm `LINHKIENPC10` (giảm 10% giá trị giỏ hàng) và `GIAM100K` (giảm 100.000đ cho đơn từ 2.000.000đ).
 - **3 Phương thức Thanh toán & Hóa đơn A4 PDF:** Hỗ trợ đầy đủ COD, Thanh toán tại cửa hàng/Lab và Chuyển khoản 24/7 qua mã **VietQR động** (tự điền đúng số tiền và nội dung `DH{MA_DON}`), kèm tính năng xuất/in Hóa đơn bán hàng khổ A4 hai chiều.
+- ### Phân hệ Giao diện UI/UX & Quản trị Sản phẩm (Nguyễn Trần Anh Tú)
+- **Thiết kế Giao diện Bán lẻ Công nghệ:** Xây dựng thanh **Sticky Header 7 mục** gọn gàng một hàng (tạo điểm nhấn pill-badge cho *Build PC* và *Vệ sinh chuyên sâu*), **Mega Flyout 10 nhóm linh kiện** và **Hero Slider 4 bộ PC** hiển thị Spec Card 6 linh kiện kèm giá bán động từ WooCommerce.
+- **Tối ưu Responsive Mobile (`375×844px`):** Kiểm định chiều rộng thực tế `367.2px ≤ 375px` (**0 lỗi tràn ngang**), tích hợp menu ngăn kéo di động đầy đủ 8 mục điều hướng.
+- **Quản trị 80/80 Sản phẩm & 43 Danh mục:** Hoàn thiện 80 sản phẩm xuất bản (0 bản nháp) phân bổ vào 43 danh mục (20 danh mục cha, 23 danh mục con), đầy đủ mã SKU, bảo hành 36 tháng, bảng thông số 8 linh kiện và bộ lọc tìm kiếm nhanh.
