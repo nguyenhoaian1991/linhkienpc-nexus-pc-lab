@@ -106,3 +106,8 @@ Nhóm cam kết **100% thành phần trên website sử dụng mã nguồn mở 
 - **Điều hướng Bài viết liên quan:** Tích hợp khối gợi ý 3 bài viết cùng chuyên mục ở cuối mỗi bài tin tức, hiển thị chuẩn responsive trên di động.
 - **Xác minh Google Search Console & Google Index:** GSC đọc thành công 100% `/post-sitemap.xml` (21/21 bài) và `/sitemap_index.xml` (39 trang); kiểm chứng thực tế qua truy vấn `site:linhkienpc.id.vn`.
 - **Kiểm kê Bản quyền Mã nguồn mở (`docs/GIAY-PHEP-VA-GHI-NGUON.md`):** Minh bạch 100% bản quyền với 3 Theme chuẩn `GPLv2+`, 13 Plugin chính thống/tự phát triển (**0% bản nulled/crack**) và 80/80 hình ảnh lưu cục bộ có ghi nguồn rõ ràng.
+- ### Phân hệ Giỏ hàng, Mã giảm giá & Thanh toán (Trần Thị Như Mai)
+- **Giỏ hàng AJAX (`NEXUS Mini-Cart`):** Tự động cập nhật số lượng và tổng tiền ngay trên Mini-Cart Popover khi bấm `+ Thêm` mà không tải lại trang.
+- **Tối ưu Form Thanh toán Việt Nam:** Bố cục 2 cột `4/6` gọn gàng tại `/thanh-toan/`, lược bỏ trường mã bưu điện (Postcode) không cần thiết.
+- **Hệ thống Mã ưu đãi:** Kích hoạt sẵn 2 mã giảm giá hoạt động thực tế (hạn đến 31/12/2027) gồm `LINHKIENPC10` (giảm 10% giá trị giỏ hàng) và `GIAM100K` (giảm 100.000đ cho đơn từ 2.000.000đ).
+- **3 Phương thức Thanh toán & Hóa đơn A4 PDF:** Hỗ trợ đầy đủ COD, Thanh toán tại cửa hàng/Lab và Chuyển khoản 24/7 qua mã **VietQR động** (tự điền đúng số tiền và nội dung `DH{MA_DON}`), kèm tính năng xuất/in Hóa đơn bán hàng khổ A4 hai chiều.
